@@ -14,7 +14,7 @@ import { load } from '@cashfreepayments/cashfree-js';
 
 function Cart() {
   const { products, currency, cartItems, removeFromCart, updateCartItem, getCartCount,
-    navigate, getCartAmount, axios, user, setCartItems, allowedPincodes } = useAppContext();
+    navigate, getCartAmount, axios, user, setCartItems, allowedPincodes, setShowUserLogin } = useAppContext();
 
   const [cartArray, setCartArray] = useState([]);
   const [addresses, setAddresses] = useState([]);
