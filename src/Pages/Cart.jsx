@@ -677,10 +677,10 @@ function Cart() {
               }}
               options={
                 isScheduledDelivery
-                  ? [{ value: "Online", label: "Online Payment · WhatsApp QR (Required for Scheduled)" }]
+                  ? [{ value: "Online", label: "Online Payment · Cashfree (Required for Scheduled)" }]
                   : [
                       { value: "COD", label: "Cash On Delivery" },
-                      { value: "Online", label: "Online Payment (WhatsApp Dynamic QR)" }
+                      { value: "Online", label: "Online Payment (Cashfree)" }
                     ]
               }
             />
