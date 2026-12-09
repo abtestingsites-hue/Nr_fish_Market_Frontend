@@ -78,24 +78,24 @@ function Footer() {
       </div>
 
       <div className="max-w-[1360px] mx-auto px-6 md:px-12">
-      <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 py-6 pt-14 border-b border-white/10 text-white relative z-20">
+      <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-4 md:gap-6 py-4 pt-8 md:py-6 md:pt-12 border-b border-white/10 text-white relative z-20">
 
         {/* Logo and Description */}
         <div className="md:w-1/3 text-center md:text-left">
-          <img className="w-28 md:w-32 mx-auto md:mx-0 mb-2 object-contain bg-transparent" src={assets.Logo} alt="NR Seafoods Logo" />
-          <p className="leading-relaxed text-sm text-gray-200 max-w-sm">
+          <img className="w-20 md:w-28 mx-auto md:mx-0 mb-1.5 object-contain bg-transparent" src={assets.Logo} alt="NR Seafoods Logo" />
+          <p className="leading-snug text-xs md:text-sm text-gray-200 max-w-sm">
             Ocean's finest catch & premium cuts delivered straight to your kitchen, fresh every day.
-            <span className="block mt-1.5 text-[#42cbf5] font-semibold text-sm">Taste the quality in every bite.</span>
+            <span className="block mt-1 text-[#42cbf5] font-semibold text-xs md:text-sm">Taste the quality in every bite.</span>
           </p>
         </div>
 
         {/* Footer Links Section */}
-        <div className="flex flex-wrap justify-between w-full md:w-[60%] gap-4 md:gap-6">
+        <div className="grid grid-cols-2 md:flex md:flex-nowrap justify-between w-full md:w-[60%] gap-4 md:gap-6">
 
           {/* Quick Links */}
-          <div className="w-1/2 md:w-auto">
-            <h3 className="font-semibold text-base md:text-lg text-[#42cbf5] mb-2.5">Quick Links</h3>
-            <ul className="space-y-2 text-sm leading-relaxed">
+          <div className="md:w-auto">
+            <h3 className="font-semibold text-sm md:text-lg text-[#42cbf5] mb-1.5 md:mb-2.5">Quick Links</h3>
+            <ul className="space-y-1 md:space-y-2 text-xs md:text-sm leading-relaxed">
               {[{ name: 'Home', path: '/' }, { name: 'Best Sellers', path: '/best-sellers' }, { name: 'Offers & Deals', path: '/offers' }, { name: 'Fish Market Guide', path: '/fish-market-guide' }, { name: 'Terms & Conditions', path: '/terms-and-conditions' }, { name: 'FAQs', path: '/faqs' }].map((link) => (
                 <li key={link.name}>
                   <button
@@ -111,9 +111,9 @@ function Footer() {
           </div>
 
           {/* Need help? */}
-          <div className="w-1/2 md:w-auto">
-            <h3 className="font-semibold text-base md:text-lg text-[#42cbf5] mb-2.5">Support</h3>
-            <ul className="space-y-2 text-sm leading-relaxed text-gray-200">
+          <div className="md:w-auto">
+            <h3 className="font-semibold text-sm md:text-lg text-[#42cbf5] mb-1.5 md:mb-2.5">Support</h3>
+            <ul className="space-y-1 md:space-y-2 text-xs md:text-sm leading-relaxed text-gray-200">
               <li><button onClick={() => navigate('/delivery-information')} className="hover:text-[#42cbf5] hover:translate-x-1 transition-all duration-300 w-full text-left font-medium cursor-pointer">Delivery Info</button></li>
               <li><button onClick={() => setActiveModal('refund')} className="hover:text-[#42cbf5] hover:translate-x-1 transition-all duration-300 w-full text-left font-medium cursor-pointer">Return & Refund</button></li>
               <li><button onClick={() => setActiveModal('payment')} className="hover:text-[#42cbf5] hover:translate-x-1 transition-all duration-300 w-full text-left font-medium cursor-pointer">Payment Methods</button></li>
@@ -123,8 +123,8 @@ function Footer() {
           </div>
 
           {/* Follow Us */}
-          <div className="w-full md:w-auto mt-1 md:mt-0">
-            <h3 className="font-semibold text-base md:text-lg text-[#42cbf5] mb-2.5">Connect</h3>
+          <div className="col-span-2 md:col-span-1 md:w-auto mt-1 md:mt-0 flex flex-col items-center md:items-start">
+            <h3 className="font-semibold text-sm md:text-lg text-[#42cbf5] mb-1.5 md:mb-2.5">Connect</h3>
             <div className='flex gap-2.5'>
               {[Facebook, Twitter, Linkedin, Youtube].map((Icon, idx) => (
                 <a key={idx} href="#" className="w-7 h-7 rounded-full bg-white/95 flex items-center justify-center text-[#0f3d2e] hover:bg-[#42cbf5] hover:text-[#0b0b0b] hover:-translate-y-0.5 transition-all duration-300 shadow-xs">
