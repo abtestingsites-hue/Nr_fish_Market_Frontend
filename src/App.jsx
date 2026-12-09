@@ -47,6 +47,10 @@ import Payments from './Pages/Admin/Payments';
 import DeliveryPartners from './Pages/seller/DeliveryPartners';
 import SellerBillings from './Pages/seller/SellerBillings';
 import SalesReports from './Pages/seller/SalesReports';
+import OfflineFallback from './Pages/OfflineFallback';
+import InstallPrompt from './Components/pwa/InstallPrompt';
+import UpdatePrompt from './Components/pwa/UpdatePrompt';
+import OfflineIndicator from './Components/pwa/OfflineIndicator';
 import BillingLogin from './Pages/Billing/BillingLogin';
 // Pages are already imported above, ensuring no duplicates
 
@@ -124,6 +128,9 @@ function App() {
         {!isAdminPath && <Navbar />}
         {showUserLogin && <Login />}
         <Toaster />
+        <OfflineIndicator />
+        <UpdatePrompt />
+        <InstallPrompt />
         {!isAdminPath && (
           <>
             <CartPackAnimation
@@ -148,6 +155,7 @@ function App() {
             <Route path="/my-orders" element={<MyOrders />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/best-sellers" element={<BestSellers />} />
+            <Route path="/offline" element={<OfflineFallback />} />
             <Route path="/offers" element={<OffersAndDeals />} />
             <Route path="/terms-and-conditions" element={<Terms />} />
             <Route path="/faqs" element={<FAQs />} />

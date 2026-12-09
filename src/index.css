@@ -69,6 +69,7 @@ textarea,
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
     padding-bottom: env(safe-area-inset-bottom);
+    line-height: 1.65;
   }
 
   button,
@@ -83,8 +84,6 @@ textarea,
     textarea {
       font-size: 16px !important;
     }
-  }
-    line-height: 1.65;
   }
 
   /* Golden Ratio Modular Type Scale (Base 16px -> H3 ~26px -> H2 ~42px -> H1 ~68px) */
