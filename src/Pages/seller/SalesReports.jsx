@@ -75,50 +75,35 @@ const SalesReports = () => {
     }
   };
 
-  const handleExportCSV = () => {
+  const handleDownloadPDF = async () => {
     if (!selectedReport) return;
-    const rows = [
-      ['NR Fish Market - Sales & Stock Report'],
-      ['Report Date', formatDate(selectedReport.report_date)],
-      ['Type', selectedReport.report_type],
-      ['Range', `${formatDate(selectedReport.start_date)} to ${formatDate(selectedReport.end_date)}`],
-      ['Total Orders', selectedReport.total_orders],
-      ['Total Turnover', selectedReport.total_turnover],
-      ['Total Profit', selectedReport.total_profit],
-      [],
-      ['Product', 'Category', 'Weight', 'Opening Stock', 'Sold Qty', 'Closing Stock', 'Turnover', 'Profit'],
-    ];
+    try {
+      const response = await axios.get(`/api/report/pdf/${selectedReport.id}`, {
+        responseType: 'blob',
+      });
+      const blob = new Blob([response.data], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nr-fish-report-${String(selectedReport.report_date || today).slice(0, 10)}.pdf`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success('PDF report downloaded');
+    } catch (err) {
+      toast.error('Failed to download PDF report');
+    }
+  };
 
-    const openMap = new Map(
-      (selectedReport.opening_stock || []).map((o) => [String(o.product_id), o.opening_qty])
-    );
-    const salesMap = new Map(
-      (selectedReport.sales_breakdown || []).map((s) => [String(s.product_id), s])
-    );
-
-    (selectedReport.closing_stock || []).forEach((c) => {
-      const pid = String(c.product_id);
-      const sale = salesMap.get(pid);
-      rows.push([
-        c.name,
-        c.category,
-        c.weight,
-        openMap.get(pid) ?? 0,
-        c.sold_qty ?? 0,
-        c.closing_qty ?? 0,
-        sale?.turnover ?? 0,
-        sale?.profit ?? 0,
-      ]);
-    });
-
-    const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `nr-fish-report-${selectedReport.report_date || today}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const handleShareWhatsApp = () => {
+    if (!selectedReport) return;
+    const text = [
+      `NR Fish Market Sales Report (${formatDate(selectedReport.report_date)})`,
+      `Orders: ${selectedReport.total_orders}`,
+      `Turnover: ${currency}${Number(selectedReport.total_turnover || 0).toLocaleString('en-IN')}`,
+      `Profit: ${currency}${Number(selectedReport.total_profit || 0).toLocaleString('en-IN')}`,
+      selectedReport.pdf_url ? `PDF: ${selectedReport.pdf_url}` : '',
+    ].filter(Boolean).join('\n');
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -144,13 +129,21 @@ const SalesReports = () => {
             Refresh
           </button>
           {selectedReport && (
-            <button
-              onClick={handleExportCSV}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white"
-            >
-              <Download className="w-4 h-4" />
-              Export CSV
-            </button>
+            <>
+              <button
+                onClick={handleDownloadPDF}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white"
+              >
+                <Download className="w-4 h-4" />
+                Download PDF
+              </button>
+              <button
+                onClick={handleShareWhatsApp}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-green-600 hover:bg-green-700 text-white"
+              >
+                WhatsApp
+              </button>
+            </>
           )}
         </div>
       </div>
