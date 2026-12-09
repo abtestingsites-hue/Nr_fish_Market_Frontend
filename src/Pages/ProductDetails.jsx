@@ -191,8 +191,8 @@ function ProductDetails() {
   const basketList = itemsInCart(cartItems, products);
 
   return (
-    <div className="relative z-20 min-h-screen bg-gray-50 py-6 sm:py-8 pb-[180px] font-['Outfit',sans-serif]">
-      <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8">
+    <div className="relative z-20 min-h-screen bg-gray-50 py-4 sm:py-8 pb-12 sm:pb-[180px] font-['Outfit',sans-serif]">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
         {/* BREADCRUMB */}
         <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-400 mb-4">
           <Link to="/" className="hover:text-primary">Home</Link> <span>›</span>
@@ -201,7 +201,7 @@ function ProductDetails() {
         </div>
 
         {/* FRESHTOSHOP EXACT 3-ZONE LAYOUT: Left Whole Product + Metadata | Center Cut Options Top-Right | Right Sticky Basket */}
-        <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr] xl:grid-cols-[310px_1fr_290px] gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr] xl:grid-cols-[310px_1fr_290px] gap-4 sm:gap-6 items-start">
 
           {/* ================= LEFT COLUMN: WHOLE IMAGE, PRICING, DESCRIPTION & METADATA ================= */}
           <aside className="bg-white rounded-3xl p-5 shadow-[0_8px_24px_rgba(0,0,0,0.05)] border border-gray-100 flex flex-col gap-4">
